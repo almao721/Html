@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Form Input Data Siswa Baru</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #937bf1, #a933c7);
+        }
+
+        .card {
+            background: white;
+            padding: 40px 50px;
+            border-radius: 15px;
+            box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.2);
+            width: 420px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #000000;
+            margin-bottom: 25px;
+        }
+
+        table {
+            width: 100%;
+        }
+
+        td {
+            padding: 8px 5px;
+            color: #000000;
+            font-size: 14px;
+        }
+
+        input[type="text"],
+        input[type="date"],
+        select {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #cecdcd;
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 14px;
+        }
+
+        input[type="radio"],
+        input[type="checkbox"] {
+            margin-right: 5px;
+        }
+
+        .btn-container {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .btn {
+            width: 120px;
+            padding: 10px;
+            margin: 5px;
+            background-color: #a34d8c;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #6d1666;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>Form Input Data Siswa Baru</h2>
+        <form>
+            <table>
+                <tr>
+                    <td>Nama Siswa</td>
+                    <td><input type="text" name="nama" placeholder="Nama siswa"></td>
+                </tr>
+                <tr>
+                    <td>Nomor induk siswa</td>
+                    <td><input type="text" name="nis" placeholder="Nama siswa"></td>
+                </tr>
+                <tr>
+                    <td>Tanggal lahir siswa</td>
+                    <td><input type="date" name="tanggallahir Snoopy"></td>
+                </tr>
+                <tr>
+                    <td>Alamat siswa</td>
+                    <td><input type="text" name="alamat" placeholder="Alamat Siswa"></td>
+                </tr>
+                <tr>
+                    <td>Jenis Kelamin</td>
+                    <td>
+                        <input type="radio" name="jk" value="Laki-laki"> Laki laki
+                        <input type="radio" name="jk" value="Perempuan"> Perempyan
+                    </td>
+                </tr>
+                <tr>
+                    <td>Jurusan</td>
+                    <td>
+                        <select name="jurusan">
+                            <option value="Pilih">option</option>
+                            <option value="RPL">Rekayasa Perangkat Lunak</option>
+                            <option value="TKJ">Teknik Komputer Jaringan</option>
+                            <option value="DBP">Digital Bisnis Pariwisata</option>
+                            <option value="TEL">Telekomunikasi</option>
+                        </select>
+                    </td>
+                </tr>
+                <tr>
+                    <td>Fasilitas</td>
+                    <td>
+                        <input type="checkbox" value="Laptop"> Laptop<br>
+                        <input type="checkbox" value="Jas Alma"> Jas Alma<br>
+                        <input type="checkbox" value="Lab"> Lab
+                    </td>
+                </tr>
+            </table>
+            <div class="btn-container">
+                <input type="reset" value="Batal" class="btn">
+                <input type="submit" value="Simpan" class="btn">
+            </div>
+        </form>
+    </div>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>SNOOPY FORM</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #937bf1, #a933c7);
+        }
+
+        .card {
+            background: white;
+            padding: 40px 50px;
+            border-radius: 15px;
+            box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            width: 320px;
+        }
+
+        h2 {
+            color: #333;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            text-align: left;
+            font-weight: bold;
+            color: #444;
+            margin-bottom: 5px;
+        }
+
+        input[type="text"],
+        input[type="password"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #bbb;
+            border-radius: 8px;
+            box-sizing: border-box;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .tombol {
+            width: 100%;
+            padding: 10px;
+            background-color: #a34d8c;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .tombol:hover {
+            background-color: #3b47b1;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>SNOOPY Login</h2>
+        <form>
+            <p>
+                <label for="nama">Username</label>
+                <input type="text" id="nama" placeholder="Masukkan username">
+            </p>
+            <p>
+                <label for="KTP">Password</label>
+                <input type="password" id="KTP" placeholder="Masukkan password">
+            </p>
+            <p>
+                <input type="submit" value="Login" class="tombol" onclick="parent.location='#'"/>
+            </p>
+        </form>
+    </div>
+</body>
+</html>

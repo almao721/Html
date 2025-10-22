@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SNOOPY BIOSKOP</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(to bottom right, #a09fc8, #cacae0, #f9c8c8);
+        }
+
+        .card {
+            background: white;
+            padding: 40px 90px;
+            border-radius: 15px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            width: 400px;
+        }
+
+        h2 {
+            color: #333;
+            margin-bottom: 35px;
+        }
+
+        input[type="text"],
+        input[type="password"] {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #bbb;
+            border-radius: 8px;
+            box-sizing: border-box;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        .tombol {
+            display: block;
+            width: 100%;
+            padding: 12px 0;
+            background-color: #a34d8c;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            text-align: center;
+            text-decoration: none;
+            transition: background-color 0.3s;
+        }
+
+        .tombol:hover {
+            background-color: #773565;
+        }
+
+        .text {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            font-size: 14px;
+            margin-top: 15px;
+        }
+
+        .text a {
+            text-decoration: none;
+            color: #a34d8c;
+        }
+
+        .text a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>SnooPino ✧˖°.</h2>
+        <form>
+            <input type="text" id="nama" placeholder="Username, Nomor Telpon, Email" />
+            <input type="password" id="KTP" placeholder="Password" />
+            <a href="./daftar.html" class="tombol">Login</a>
+            <div class="text">
+                <p>belum punya Akun? <a href="#">Masuk</a></p>
+                <p><a href="#">Lupa Password</a></p>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

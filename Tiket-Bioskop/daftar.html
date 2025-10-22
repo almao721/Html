@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>SnooPino</title>
+  <style>
+    body {
+        margin: 0;
+        font-family: Arial;
+        min-height: 200vh;
+        background: linear-gradient(to bottom right, #a09fc8, #cacae0, #f9c8c8);
+    }
+
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 30px;
+      background-color: #1a356e;
+      color: white;
+    }
+
+    .snoopino{
+      font-size: 24px;
+      font-weight: bold;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 20px;
+      font-weight: 500;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    .notnot-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+      padding: 40px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .notnot-card {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px #00000033;
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      cursor: pointer;
+    }
+
+    .notnot-card:hover {
+      transform: scale(1.03);
+      box-shadow: 0 10px 25px #0000004d;
+    }
+
+    .notnot-poster img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      border-radius: 16px;
+      transition: transform 0.6s ease;
+    }
+
+    .notnot-card:hover .notnot-poster img {
+      transform: scale(1.1);
+      filter: blur(1px) brightness(0.8);
+    }
+
+    .notnot-overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(255, 255, 255, 0.65);
+      backdrop-filter: blur(10px);
+      padding: 25px 15px;
+      text-align: center;
+      transform: translateY(100%);
+      opacity: 0;
+      transition: all 0.5s ease;
+      border-radius: 0 0 16px 16px;
+    }
+
+    .notnot-card:hover .notnot-overlay {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .notnot-overlay button {
+      background-color: #000;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: background 0.3s ease;
+    }
+
+    .notnot-overlay button:hover {
+      background-color: #510000;
+    }
+
+    .notnot-title {
+      margin-top: 10px;
+      font-weight: bold;
+      font-size: 16px;
+      color: #222;
+    }
+
+    @media (max-width: 600px) {
+      header {
+        flex-direction: column;
+        gap: 10px;
+      }
+      .film-grid {
+        grid-template-columns: 1fr;
+        padding: 20px;
+      }
+    }
+    .text {
+            display: center;
+        }
+    .text a {
+            text-decoration: none;
+            color: #ffffff;
+        }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="snoopino">SnooPino ✧˖°.</div>
+    <nav>
+      <a href="#">Pesanan Saya</a>
+      <a href="#">Profil</a>
+
+    </nav>
+  </header>
+
+  <main>
+    <div class="notnot-grid">
+      <div class="notnot-card">
+        <div class="notnot-poster">
+          <img src="../Asset/pengu2.jpg" alt="Film 1" />
+        </div>
+        <div class="notnot-overlay">
+          <button class="text"><a href="Tiket.html">Beli Tiket</a></button>
+          <div class="notnot-title">NOTNOT!</div>
+        </div>
+      </div>
+
+      <div class="notnot-card">
+        <div class="notnot-poster">
+          <img src="../Asset/snopeng.jpg" alt="Film 2" />
+        </div>
+        <div class="notnot-overlay">
+          <button>Beli Tiket</button>
+          <div class="notnot-title">Snoopy & notnot</div>
+        </div>
+      </div>
+
+      <div class="notnot-card">
+        <div class="notnot-poster">
+          <img src="../Asset/notnot.jpg" alt="Film 3" />
+        </div>
+        <div class="notnot-overlay">
+          <button>Beli Tiket</button>
+          <div class="notnot-title">notnot?</div>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
