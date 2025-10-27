@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Detail Film - Toy Story 4</title>
+  <style>
+    @keyframes gradientMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(-45deg, #00172e, #1A1A2E, #11335d, #2a5298);
+      background-size: 400% 400%;
+      animation: gradientMove 12s ease infinite;
+      color: #fff;
+      padding: 65px 15%;
+      overflow-x: hidden;
+    }
+
+    main {
+      margin-top: 40px;
+    }
+
+    .header-detail {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 25px;
+    }
+
+    .arrow-btn img {
+      width: 38px;
+      height: 33px;
+      filter: brightness(0) invert(1);
+      cursor: pointer;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+
+    .arrow-btn img:hover {
+      transform: scale(1.1);
+      opacity: 0.8;
+    }
+
+    section {
+      display: flex;
+      align-items: flex-start;
+      gap: 30px;
+    }
+
+    figure img {
+      width: 180px;
+      border-radius: 10px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.6);
+    }
+
+    article h2 {
+      font-size: 32px;
+      margin-bottom: 8px;
+      color: #fff;
+    }
+
+    .genre {
+      color: #ccc;
+      font-size: 15px;
+      margin-bottom: 10px;
+    }
+
+    .info {
+      font-size: 14px;
+      color: #ddd;
+      margin-bottom: 15px;
+    }
+
+    .button {
+      background: #00b4ff;
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 13px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .button:hover {
+      background: #0091cc;
+    }
+
+    .detail-nav {
+      margin-top: 40px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+      display: flex;
+      gap: 30px;
+      font-weight: 500;
+      font-size: 16px;
+    }
+
+    .detail-nav a {
+      color: #fff;
+      text-decoration: none;
+      padding-bottom: 6px;
+      transition: color 0.3s, border-bottom 0.3s;
+    }
+
+    .detail-nav a:hover, .detail-nav a.active {
+      border-bottom: 3px solid #00b4ff;
+      color: #00b4ff;
+    }
+
+    .detail-content {
+      margin-top: 25px;
+      line-height: 1.7;
+      color: #eee;
+    }
+
+    .judul-sub {
+      font-weight: bold;
+      font-size: 18px;
+      margin-bottom: 10px;
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+
+  <main>
+    <div id="navbar"></div>
+
+    <div class="header-detail">
+      <a href="daftar.html" class="arrow-btn">
+        <img src="../Asset/allow.png" alt="Kembali">
+      </a>
+      <h2>Detail Film</h2>
+    </div>
+
+    <section>
+      <figure>
+        <img src="../Asset/718a2826306c191873803f0aabb65d05.jpg" alt="Toy Story 4">
+      </figure>
+
+      <article>
+        <p class="info">Tayang: Juni 2019 | Durasi: 1h 40m | Format: 2D</p>
+        <h2>TOY STORY 4</h2>
+        <p class="genre">Animation / Adventure / Comedy</p>
+        <button class="button">▶ Lihat Trailer</button>
+      </article>
+    </section>
+
+    <div class="detail-nav">
+      <a href="./Jadwal-T4.html">Jadwal</a>
+      <a href="#" class="active">Detail</a>
+    </div>
+
+    <div class="detail-content">
+      <p class="judul-sub">Sinopsis</p>
+      <p>
+        Woody, Buzz Lightyear, dan kawan-kawan memulai petualangan baru bersama Forky — mainan buatan dari sendok garpu plastik.
+        Ketika Forky merasa dirinya bukan mainan dan melarikan diri, Woody berusaha membawanya kembali. Dalam perjalanan,
+        mereka bertemu dengan teman lama dan menemukan arti baru dari menjadi mainan.
+      </p>
+
+      <p><strong>Produser:</strong> Jonas Rivera</p>
+      <p><strong>Sutradara:</strong> Josh Cooley</p>
+      <p><strong>Penulis:</strong> Andrew Stanton, Stephany Folsom</p>
+      <p><strong>Production:</strong> Pixar Animation Studios</p>
+    </div>
+  </main>
+
+  <script>
+    fetch("nav.html")
+      .then(res => res.text())
+      .then(data => {
+        const navContainer = document.getElementById("navbar");
+        navContainer.innerHTML = data;
+        const navbar = navContainer.querySelector("header");
+        if (navbar) {
+          navbar.style.position = "fixed";
+          navbar.style.top = "0";
+          navbar.style.left = "0";
+          navbar.style.right = "0";
+        }
+      });
+  </script>
+</body>
+</html>

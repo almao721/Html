@@ -1,9 +1,253 @@
 <!DOCTYPE html>
-<html>
+<html lang="id">
 <head>
-    <title>Document</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Konfirmasi Pesanan</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    @keyframes gradientMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(-45deg, #00172e, #1A1A2E, #11335d, #2a5298);
+      background-size: 400% 400%;
+      animation: gradientMove 10s ease infinite;
+      color: #222;
+    }
+
+    .container {
+      display: flex;
+      gap: 30px;
+      background: #ffffffea;
+      padding: 40px 60px;
+      border-radius: 16px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+      animation: fadeUp 0.8s ease forwards;
+      max-width: 1000px;
+      width: 90%;
+    }
+
+    .left, .right {
+      flex: 1;
+    }
+
+    h2 {
+      font-size: 22px;
+      font-weight: 600;
+      margin-bottom: 25px;
+      color: #111;
+    }
+
+    .option {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border: 1.5px solid #ddd;
+      border-radius: 12px;
+      padding: 15px 20px;
+      margin-bottom: 15px;
+      background: white;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .option:hover {
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      transform: scale(1.02);
+    }
+
+    .option input {
+      margin-right: 10px;
+      accent-color: #1b5092;
+    }
+
+    .option img {
+      height: 28px;
+    }
+
+    .subtitle {
+      font-weight: 500;
+      margin-top: 25px;
+      margin-bottom: 10px;
+      color: #444;
+    }
+
+    .detail-box {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 25px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    }
+
+    .movie-info {
+      display: flex;
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    .movie-info img {
+      width: 80px;
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+    }
+
+    .movie-detail h3 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 600;
+      color: #111;
+    }
+
+    .movie-detail p {
+      margin: 3px 0;
+      font-size: 14px;
+      color: #444;
+    }
+
+    .line {
+      height: 1px;
+      background: #ccc;
+      margin: 15px 0;
+    }
+
+    .total {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 600;
+      color: #111;
+    }
+
+    .button {
+      width: 100%;
+      margin-top: 25px;
+      background: #1b5092;
+      color: white;
+      border: none;
+      padding: 14px;
+      border-radius: 25px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .button:hover {
+      background: #153c70;
+      transform: scale(1.03);
+    }
+
+    .arrow-btn {
+      position: absolute;
+      top: 40px;
+      left: 60px;
+      cursor: pointer;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+
+    .arrow-btn img {
+      width: 35px;
+      height: 30px;
+      filter: brightness(0) invert(1);
+    }
+
+    .arrow-btn:hover {
+      transform: scale(1.1);
+      opacity: 0.8;
+    }
+
+    @media (max-width: 850px) {
+      .container {
+        flex-direction: column;
+        padding: 30px;
+      }
+    }
+  </style>
 </head>
+
 <body>
-    
+  <a href="Tiket.html" class="arrow-btn">
+    <img src="../Asset/allow.png" alt="Kembali">
+  </a>
+
+  <div class="container">
+    <div class="left">
+      <h2>Konfirmasi Pesanan</h2>
+
+      <div class="subtitle">Pilih metode pembayaran</div>
+      <label class="option">
+        <div>
+          <input type="radio" name="pay" />
+          m.tix POINT <br><small>Saldo: Rp15.500</small>
+        </div>
+        <img src="../Asset/mpoints.png" alt="m.tix">
+      </label>
+
+      <div class="subtitle">Virtual Account</div>
+      <label class="option">
+        <div>
+          <input type="radio" name="pay" />
+          Mandiri Virtual Account
+        </div>
+        <img src="../Asset/mandiri.png" alt="Mandiri">
+      </label>
+
+      <div class="subtitle">Cards</div>
+      <label class="option">
+        <div>
+          <input type="radio" name="pay" />
+          Credit Card / Debit Card
+        </div>
+        <img src="../Asset/card.png" alt="Card">
+      </label>
+    </div>
+
+    <div class="right">
+      <h2>Detail Pesanan</h2>
+      <div class="detail-box">
+        <div class="movie-info">
+          <img src="../Asset/lintrik.jpg" alt="Poster Film">
+          <div class="movie-detail">
+            <h3>Toy Story 4</h3>
+            <p>🎬 Cinema XXI</p>
+            <p>📍 NIPAH XXI</p>
+            <p>📅 Minggu, 02 November 2025, 14:30</p>
+          </div>
+        </div>
+
+        <div class="line"></div>
+
+        <div class="total">
+          <span>1 Tiket</span>
+          <span>Rp60.000</span>
+        </div>
+
+        <div class="line"></div>
+
+        <div class="total">
+          <span>Total Pembayaran</span>
+          <span>Rp60.000</span>
+        </div>
+
+        <button class="button">Bayar Rp60.000</button>
+      </div>
+    </div>
+  </div>
 </body>
 </html>

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>SnooPino Navbar</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Carrois+Gothic+SC&family=Poppins:ital,wght@0,100;0,300;0,400;0,700;1,700&display=swap" rel="stylesheet">
+
+  <style>
+    @keyframes gradientMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      min-height: 20vh;
+      background: linear-gradient(-45deg, #001b37, #1A1A2E, #11335d, #1b386a);
+      background-size: 400% 400%;
+      animation: gradientMove 12s ease infinite;
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 32px 80px;
+      background: #0a192fcc;
+      backdrop-filter: blur(5px);
+      color: #ffffff;
+      transition: all 0.3s ease;
+    }
+
+    header.scrolled {
+      background: #ffffffe6;
+      backdrop-filter: blur(16px);
+      box-shadow: 0 2px 8px #00000033;
+      padding: 18px 60px;
+      color: #00172e;
+    }
+
+    .left-side {
+      display: flex;
+      align-items: center;
+      gap: 40px;
+    }
+
+    .logo {
+      font-family: 'Carrois Gothic SC', sans-serif;
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    
+    }
+
+    .logo a {
+      color: #ffffff;
+      text-decoration: none;
+    }
+
+    .location-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #ffffff22;
+      border: 1px solid #ffffff44;
+      padding: 6px 14px;
+      border-radius: 90px;
+      font-size: 14px;
+      font-weight: 500;
+      transition: all 0.3s ease;
+    }
+
+    .location-box select {
+      background: none;
+      border: none;
+      color: #fff;
+      font-weight: 400;
+      outline: none;
+      cursor: pointer;
+      font-family: sans-serif;
+    }
+
+    .location-box option {
+      color: #00172e;
+      background: #fff;
+    }
+
+    header.scrolled .location-box {
+      background: #e3e9f9;
+      border-color: #cdd4e0;
+      color: #00172e;
+    }
+
+    header.scrolled .location-box select {
+      color: #00172e;
+    }
+
+    nav {
+      display: flex;
+      gap: 40px;
+    }
+
+    nav a {
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    header.scrolled nav a {
+      color: #00172e;
+    }
+
+    nav a:hover {
+      color: #a7afb8;
+    }
+  </style>
+</head>
+
+<body>
+  <header id="navbar">
+    <div class="left-side">
+      <div class="logo"><a href="daftar.html">SnooPino ✧˖°.</a></div>
+      <div class="location-box">
+        <span>📍</span>
+        <select name="KOTA">
+          <option value="Makassar">MAKASSAR</option>
+          <option value="Jakarta">JAKARTA</option>
+          <option value="Ambon">AMBON</option>
+          <option value="Bandung">BANDUNG</option>
+        </select>
+      </div>
+    </div>
+
+    <nav>
+      <a href="#pesanan">Pesanan Saya</a>
+      <a href="./Login.html">Profil</a>
+    </nav>
+  </header>
+
+  <script>
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', function() {
+      navbar.classList.toggle('scrolled', window.scrollY > 20);
+    });
+  </script>
+</body>
+</html>

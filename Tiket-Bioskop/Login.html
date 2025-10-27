@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>SNOOPY BIOSKOP</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Carrois+Gothic+SC&family=Poppins:ital,wght@0,100;0,300;0,400;0,700;1,700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(to bottom right, #00172e, #1A1A2E, #11335d);
+      background-size: 300% 300%;
+      animation: bgMove 8s ease-in-out infinite, fadeIn 1.5s ease forwards;
+      position: relative;
+    }
+
+    @keyframes bgMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(1.02); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .card {
+      background: white;
+      padding: 60px 50px;
+      border-radius: 15px;
+      box-shadow: 0 0 14px rgba(0, 0, 0, 0.2);
+      text-align: center;
+      width: 380px;
+      opacity: 0;
+      animation: fadeUp 1s ease 0.4s forwards;
+      position: relative; /* penting untuk posisi panah */
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .arrow-btn {
+      position: absolute;
+      top: 1px;
+      left: -55px;
+      cursor: pointer;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+
+    .arrow-btn img {
+      width: 38px;
+      height: 33px;
+      filter: brightness(0) invert(1);
+    }
+
+    .arrow-btn:hover {
+      transform: scale(1.1);
+      opacity: 0.8;
+    }
+
+    h2 {
+      color: #333;
+      margin-bottom: 35px;
+    }
+
+    input[type="text"], input[type="password"] {
+      width: 100%;
+      padding: 15px;
+      border: 1px solid #bbb;
+      border-radius: 10px;
+      box-sizing: border-box;
+      margin-bottom: 15px;
+      font-size: 14px;
+      background-color: #f6f9fb;
+      transition: 0.3s;
+    }
+
+    input[type="text"]:focus, input[type="password"]:focus {
+      outline: none;
+      border-color: #a34d8c;
+      background-color: #eef3f8;
+      transform: scale(1.02);
+    }
+
+    .error-message {
+      color: red;
+      font-size: 13px;
+      text-align: left;
+      margin-bottom: 8px;
+      display: none;
+    }
+
+    .tombol {
+      width: 100%;
+      padding: 14px 0;
+      background-color: #a34d8c;
+      color: white;
+      border: none;
+      border-radius: 25px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .tombol:hover {
+      background-color: #773565;
+      transform: scale(1.05);
+    }
+
+    .text {
+      margin-top: 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+    }
+
+    .text a {
+      text-decoration: none;
+      color: #a34d8c;
+      transition: color 0.3s;
+    }
+
+    .text a:hover {
+      text-decoration: underline;
+      color: #773565;
+    }
+
+    .Login a {
+      text-decoration: none;
+      color: white;
+    }
+
+    .snoopino {
+      font-family: 'Carrois Gothic SC', sans-serif;
+      font-size: 30px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <a href="daftar.html" class="arrow-btn">
+      <img src="../Asset/allow.png" alt="baybay">
+    </a>
+
+    <h2 class="snoopino">SnooPino ✧˖°.</h2>
+    <form id="loginForm">
+      <input type="text" id="nama" placeholder="Email atau nomor telepon" />
+      <div id="namaError" class="error-message">Tra bole kosong</div>
+
+      <input type="password" id="Nomor" placeholder="Password" />
+      <div id="passwordError" class="error-message">Tra boole kosong</div>
+
+      <button type="submit" class="tombol Login">Login</button>
+
+      <div class="text">
+        <p>Belum punya Akun? <a href="#">Daftar</a></p>
+        <a href="#">Lupa Password?</a>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    const form = document.getElementById("loginForm");
+    const usernameInput = document.getElementById("nama");
+    const passwordInput = document.getElementById("Nomor");
+    const usernameError = document.getElementById("namaError");
+    const passwordError = document.getElementById("passwordError");
+
+    form.addEventListener("submit", function(event) {
+      event.preventDefault(); 
+      let valid = true;
+
+      if (usernameInput.value.trim() === "") {
+        usernameError.style.display = "block";
+        valid = false;
+      } else {
+        usernameError.style.display = "none";
+      }
+
+      if (passwordInput.value.trim() === "") {
+        passwordError.style.display = "block";
+        valid = false;
+      } else {
+        passwordError.style.display = "none";
+      }
+
+      if (valid) {
+        alert("Well done! Login anda berhasil! Selamat datang " + usernameInput.value + "!");
+        window.location.href = "./daftar.html";
+      }
+    });
+
+    usernameInput.addEventListener("input", () => usernameError.style.display = "none");
+    passwordInput.addEventListener("input", () => passwordError.style.display = "none");
+  </script>
+</body>
+</html>
